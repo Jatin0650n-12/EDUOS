@@ -1,7 +1,9 @@
 const { MongoClient } = require("mongodb");
 const fs = require("fs");
 
-const uri = "mongodb+srv://hardikmakkar2024_db_user:hardikmakkar2024_db_user@cluster0.sj7doaf.mongodb.net/";
+require('dotenv').config();
+const uri = process.env.MONGODB_URI;
+if (!uri) throw new Error('Set MONGODB_URI before seeding');
 
 async function seedDatabase() {
 

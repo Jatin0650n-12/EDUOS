@@ -17,3 +17,5 @@ ML_EDUOS_COP/skill_embs.npy
 
 # Mac
 .DS_Store
+
+ML_EDUOS_COP/.venv/

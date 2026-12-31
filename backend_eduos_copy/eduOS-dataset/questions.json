@@ -1,465 +1,860 @@
 [
-{
-"question":"Which Python library is commonly used for data manipulation and analysis?",
-"options":["Pandas","NumPy","Matplotlib","Seaborn"],
-"answer":"Pandas",
-"skill":"Python"
-},
-{
-"question":"Which Python structure stores key-value pairs?",
-"options":["List","Tuple","Dictionary","Set"],
-"answer":"Dictionary",
-"skill":"Python"
-},
-
-{
-"question":"Which measure represents the average value of a dataset?",
-"options":["Mean","Variance","Mode","Standard Deviation"],
-"answer":"Mean",
-"skill":"Statistics"
-},
-{
-"question":"Which statistical concept measures data spread?",
-"options":["Variance","Mean","Median","Mode"],
-"answer":"Variance",
-"skill":"Statistics"
-},
-
-{
-"question":"What does a matrix represent in linear algebra?",
-"options":[
-"A scalar value",
-"A rectangular array of numbers",
-"A probability distribution",
-"A programming loop"
-],
-"answer":"A rectangular array of numbers",
-"skill":"Linear Algebra"
-},
-{
-"question":"Which operation combines rows and columns of matrices?",
-"options":[
-"Matrix multiplication",
-"Sorting",
-"Filtering",
-"Hashing"
-],
-"answer":"Matrix multiplication",
-"skill":"Linear Algebra"
-},
-
-{
-"question":"Which library is used in Python for creating plots?",
-"options":["Matplotlib","TensorFlow","Flask","Django"],
-"answer":"Matplotlib",
-"skill":"Data Visualization"
-},
-{
-"question":"Which chart is commonly used to show data distribution?",
-"options":[
-"Histogram",
-"Pie Chart",
-"Scatter Plot",
-"Line Chart"
-],
-"answer":"Histogram",
-"skill":"Data Visualization"
-},
-
-{
-"question":"Which SQL command retrieves data from a database?",
-"options":["SELECT","INSERT","DELETE","DROP"],
-"answer":"SELECT",
-"skill":"SQL"
-},
-{
-"question":"Which SQL clause filters rows in a query?",
-"options":["WHERE","ORDER BY","GROUP BY","HAVING"],
-"answer":"WHERE",
-"skill":"SQL"
-}
-,
-{
-"question":"What does NumPy primarily provide?",
-"options":["Numerical arrays","Web APIs","CSS styling","Authentication"],
-"answer":"Numerical arrays",
-"skill":"Python"
-},
-{
-"question":"Which Python keyword is used to define a function?",
-"options":["func","define","def","function"],
-"answer":"def",
-"skill":"Python"
-},
-
-{
-"question":"Which measure represents the middle value of ordered data?",
-"options":["Median","Variance","Mean","Range"],
-"answer":"Median",
-"skill":"Statistics"
-},
-{
-"question":"Which statistical term describes the most frequent value?",
-"options":["Mode","Mean","Variance","Range"],
-"answer":"Mode",
-"skill":"Statistics"
-},
-
-{
-"question":"What is the identity matrix?",
-"options":[
-"A matrix with ones on diagonal",
-"A matrix with all zeros",
-"A matrix with random values",
-"A triangular matrix"
-],
-"answer":"A matrix with ones on diagonal",
-"skill":"Linear Algebra"
-},
-{
-"question":"Which operation finds the size of vectors in linear algebra?",
-"options":["Magnitude","Transpose","Trace","Rank"],
-"answer":"Magnitude",
-"skill":"Linear Algebra"
-},
-
-{
-"question":"Which chart is best for comparing categories?",
-"options":["Bar Chart","Histogram","Scatter Plot","Heatmap"],
-"answer":"Bar Chart",
-"skill":"Data Visualization"
-},
-{
-"question":"Which visualization shows relationship between two variables?",
-"options":["Scatter Plot","Pie Chart","Histogram","Box Plot"],
-"answer":"Scatter Plot",
-"skill":"Data Visualization"
-},
-
-{
-"question":"Which SQL keyword sorts query results?",
-"options":["ORDER BY","GROUP BY","WHERE","FILTER"],
-"answer":"ORDER BY",
-"skill":"SQL"
-},
-{
-"question":"Which SQL clause groups rows with similar values?",
-"options":["GROUP BY","ORDER BY","WHERE","LIMIT"],
-"answer":"GROUP BY",
-"skill":"SQL"
-},
-
-{
-"question":"Which ML technique predicts continuous values?",
-"options":["Regression","Classification","Clustering","Association"],
-"answer":"Regression",
-"skill":"Machine Learning"
-},
-{
-"question":"Which algorithm groups similar data points?",
-"options":["K-Means","Logistic Regression","Decision Tree","Naive Bayes"],
-"answer":"K-Means",
-"skill":"Machine Learning"
-},
-
-{
-"question":"Which step removes duplicate or missing data?",
-"options":["Data Cleaning","Feature Scaling","Encoding","Model Training"],
-"answer":"Data Cleaning",
-"skill":"Data Cleaning"
-},
-{
-"question":"Which tool is commonly used for cleaning tabular data in Python?",
-"options":["Pandas","React","TensorFlow","Docker"],
-"answer":"Pandas",
-"skill":"Data Cleaning"
-},
-
-{
-"question":"What is feature engineering?",
-"options":[
-"Creating new input variables",
-"Training a neural network",
-"Deploying models",
-"Collecting raw data"
-],
-"answer":"Creating new input variables",
-"skill":"Feature Engineering"
-},
-{
-"question":"Which process transforms raw data into useful features?",
-"options":["Feature Engineering","Visualization","Scraping","Deployment"],
-"answer":"Feature Engineering",
-"skill":"Feature Engineering"
-},
-
-{
-"question":"Which metric measures classification accuracy?",
-"options":["Accuracy","RMSE","MAE","MSE"],
-"answer":"Accuracy",
-"skill":"Model Evaluation"
-},
-{
-"question":"Which technique tests model performance on unseen data?",
-"options":["Cross Validation","Normalization","Encoding","Sampling"],
-"answer":"Cross Validation",
-"skill":"Model Evaluation"
-},
-
-{
-"question":"Which neural network type processes images effectively?",
-"options":["CNN","RNN","SVM","KNN"],
-"answer":"CNN",
-"skill":"Deep Learning"
-},
-{
-"question":"Which library is popular for deep learning?",
-"options":["TensorFlow","NumPy","Bootstrap","Express"],
-"answer":"TensorFlow",
-"skill":"Deep Learning"
-},
-
-{
-"question":"Which tag defines a paragraph in HTML?",
-"options":["<p>","<div>","<span>","<section>"],
-"answer":"<p>",
-"skill":"HTML"
-},
-{
-"question":"Which tag is used for images in HTML?",
-"options":["<img>","<image>","<src>","<picture>"],
-"answer":"<img>",
-"skill":"HTML"
-},
-
-{
-"question":"Which CSS property changes text color?",
-"options":["color","background","font-style","align"],
-"answer":"color",
-"skill":"CSS"
-},
-{
-"question":"Which CSS property controls spacing inside elements?",
-"options":["padding","margin","border","display"],
-"answer":"padding",
-"skill":"CSS"
-},
-
-{
-"question":"Which language runs in the browser?",
-"options":["JavaScript","Python","Java","C++"],
-"answer":"JavaScript",
-"skill":"JavaScript"
-},
-{
-"question":"Which JS keyword declares a block-scoped variable?",
-"options":["let","var","define","constvar"],
-"answer":"let",
-"skill":"JavaScript"
-},
-
-{
-"question":"What does DOM stand for?",
-"options":[
-"Document Object Model",
-"Data Object Management",
-"Dynamic Output Method",
-"Document Output Model"
-],
-"answer":"Document Object Model",
-"skill":"DOM Manipulation"
-},
-{
-"question":"Which method selects an element by ID?",
-"options":[
-"getElementById",
-"queryClass",
-"selectElement",
-"getNode"
-],
-"answer":"getElementById",
-"skill":"DOM Manipulation"
-},
-
-{
-"question":"What ensures websites work on mobile screens?",
-"options":[
-"Responsive Design",
-"Server Rendering",
-"Database Indexing",
-"Code Splitting"
-],
-"answer":"Responsive Design",
-"skill":"Responsive Design"
-},
-{
-"question":"Which CSS unit is commonly used in responsive layouts?",
-"options":["%","px","cm","mm"],
-"answer":"%",
-"skill":"Responsive Design"
-},
-
-{
-"question":"Which library is used to build UI components?",
-"options":["React","Flask","Spring","Django"],
-"answer":"React",
-"skill":"React"
-},
-{
-"question":"Which React hook manages state?",
-"options":["useState","useEffect","useRef","useMemo"],
-"answer":"useState",
-"skill":"React"
-},
-
-{
-"question":"Which concept manages application state in large apps?",
-"options":["State Management","Routing","Rendering","Compilation"],
-"answer":"State Management",
-"skill":"State Management"
-},
-{
-"question":"Which library is commonly used for React state management?",
-"options":["Redux","NumPy","Docker","Bootstrap"],
-"answer":"Redux",
-"skill":"State Management"
-},
-
-{
-"question":"What does API integration allow?",
-"options":[
-"Communication between services",
-"Faster CSS styling",
-"Better HTML rendering",
-"Local file storage"
-],
-"answer":"Communication between services",
-"skill":"API Integration"
-},
-{
-"question":"Which method retrieves API data in JavaScript?",
-"options":["fetch","render","build","compile"],
-"answer":"fetch",
-"skill":"API Integration"
-},
-
-{
-"question":"Which technique improves website load speed?",
-"options":["Lazy Loading","Hardcoding","Inline CSS","Blocking scripts"],
-"answer":"Lazy Loading",
-"skill":"Web Performance"
-},
-{
-"question":"Which tool measures website performance?",
-"options":["Lighthouse","Photoshop","Docker","Excel"],
-"answer":"Lighthouse",
-"skill":"Web Performance"
-},
-
-{
-"question":"What does accessibility ensure?",
-"options":[
-"Websites usable by all users",
-"Faster servers",
-"Better SEO ranking",
-"More animations"
-],
-"answer":"Websites usable by all users",
-"skill":"Accessibility"
-},
-{
-"question":"Which attribute helps screen readers?",
-"options":["aria-label","alt-style","screen-tag","voice-id"],
-"answer":"aria-label",
-"skill":"Accessibility"
-},
-
-{
-"question":"Which runtime executes JavaScript on the server?",
-"options":["Node.js","Apache","Docker","MongoDB"],
-"answer":"Node.js",
-"skill":"Node.js"
-},
-{
-"question":"Which command installs Node packages?",
-"options":["npm install","node add","pkg install","npm run"],
-"answer":"npm install",
-"skill":"Node.js"
-},
-
-{
-"question":"Which framework is commonly used with Node.js?",
-"options":["Express.js","Django","Laravel","Spring"],
-"answer":"Express.js",
-"skill":"Express.js"
-},
-{
-"question":"Express.js is mainly used for?",
-"options":[
-"Building APIs",
-"Designing UI",
-"Training ML models",
-"Creating databases"
-],
-"answer":"Building APIs",
-"skill":"Express.js"
-},
-
-{
-"question":"What does REST stand for?",
-"options":[
-"Representational State Transfer",
-"Remote Execution Standard Tool",
-"Resource Encoding System Transfer",
-"Runtime Event Service Type"
-],
-"answer":"Representational State Transfer",
-"skill":"REST APIs"
-},
-{
-"question":"Which HTTP method retrieves data?",
-"options":["GET","POST","DELETE","PUT"],
-"answer":"GET",
-"skill":"REST APIs"
-},
-
-{
-"question":"What verifies user identity?",
-"options":["Authentication","Authorization","Caching","Encryption"],
-"answer":"Authentication",
-"skill":"Authentication"
-},
-{
-"question":"Which method is widely used for secure login tokens?",
-"options":["JWT","XML","CSV","HTTP"],
-"answer":"JWT",
-"skill":"Authentication"
-},
-
-{
-"question":"Which database type stores documents?",
-"options":["MongoDB","MySQL","PostgreSQL","Oracle"],
-"answer":"MongoDB",
-"skill":"MongoDB"
-},
-{
-"question":"MongoDB stores data in which format?",
-"options":["JSON-like documents","Tables","Graphs","Binary trees"],
-"answer":"JSON-like documents",
-"skill":"MongoDB"
-},
-
-{
-"question":"What improves repeated data access speed?",
-"options":["Caching","Compilation","Minification","Encryption"],
-"answer":"Caching",
-"skill":"Caching"
-},
-{
-"question":"Which tool is commonly used for caching?",
-"options":["Redis","React","Flask","TensorFlow"],
-"answer":"Redis",
-"skill":"Caching"
-}
-
+  {
+    "question": "Which Python library is commonly used for data manipulation and analysis?",
+    "options": [
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Seaborn"
+    ],
+    "answer": "Pandas",
+    "skill": "Python"
+  },
+  {
+    "question": "Which Python structure stores key-value pairs?",
+    "options": [
+      "List",
+      "Dictionary",
+      "Tuple",
+      "Set"
+    ],
+    "answer": "Dictionary",
+    "skill": "Python"
+  },
+  {
+    "question": "Which measure represents the average value of a dataset?",
+    "options": [
+      "Variance",
+      "Mode",
+      "Mean",
+      "Standard Deviation"
+    ],
+    "answer": "Mean",
+    "skill": "Statistics"
+  },
+  {
+    "question": "Which statistical concept measures data spread?",
+    "options": [
+      "Mean",
+      "Median",
+      "Mode",
+      "Variance"
+    ],
+    "answer": "Variance",
+    "skill": "Statistics"
+  },
+  {
+    "question": "What does a matrix represent in linear algebra?",
+    "options": [
+      "A rectangular array of numbers",
+      "A scalar value",
+      "A probability distribution",
+      "A programming loop"
+    ],
+    "answer": "A rectangular array of numbers",
+    "skill": "Linear Algebra"
+  },
+  {
+    "question": "Which operation combines rows and columns of matrices?",
+    "options": [
+      "Sorting",
+      "Matrix multiplication",
+      "Filtering",
+      "Hashing"
+    ],
+    "answer": "Matrix multiplication",
+    "skill": "Linear Algebra"
+  },
+  {
+    "question": "Which library is used in Python for creating plots?",
+    "options": [
+      "TensorFlow",
+      "Flask",
+      "Matplotlib",
+      "Django"
+    ],
+    "answer": "Matplotlib",
+    "skill": "Data Visualization"
+  },
+  {
+    "question": "Which chart is commonly used to show data distribution?",
+    "options": [
+      "Pie Chart",
+      "Scatter Plot",
+      "Line Chart",
+      "Histogram"
+    ],
+    "answer": "Histogram",
+    "skill": "Data Visualization"
+  },
+  {
+    "question": "Which SQL command retrieves data from a database?",
+    "options": [
+      "SELECT",
+      "INSERT",
+      "DELETE",
+      "DROP"
+    ],
+    "answer": "SELECT",
+    "skill": "SQL"
+  },
+  {
+    "question": "Which SQL clause filters rows in a query?",
+    "options": [
+      "ORDER BY",
+      "WHERE",
+      "GROUP BY",
+      "HAVING"
+    ],
+    "answer": "WHERE",
+    "skill": "SQL"
+  },
+  {
+    "question": "What does NumPy primarily provide?",
+    "options": [
+      "Web APIs",
+      "CSS styling",
+      "Numerical arrays",
+      "Authentication"
+    ],
+    "answer": "Numerical arrays",
+    "skill": "Python"
+  },
+  {
+    "question": "Which Python keyword is used to define a function?",
+    "options": [
+      "func",
+      "define",
+      "function",
+      "def"
+    ],
+    "answer": "def",
+    "skill": "Python"
+  },
+  {
+    "question": "Which measure represents the middle value of ordered data?",
+    "options": [
+      "Median",
+      "Variance",
+      "Mean",
+      "Range"
+    ],
+    "answer": "Median",
+    "skill": "Statistics"
+  },
+  {
+    "question": "Which statistical term describes the most frequent value?",
+    "options": [
+      "Mean",
+      "Mode",
+      "Variance",
+      "Range"
+    ],
+    "answer": "Mode",
+    "skill": "Statistics"
+  },
+  {
+    "question": "What is the identity matrix?",
+    "options": [
+      "A matrix with all zeros",
+      "A matrix with random values",
+      "A matrix with ones on diagonal",
+      "A triangular matrix"
+    ],
+    "answer": "A matrix with ones on diagonal",
+    "skill": "Linear Algebra"
+  },
+  {
+    "question": "Which operation finds the size of vectors in linear algebra?",
+    "options": [
+      "Transpose",
+      "Trace",
+      "Rank",
+      "Magnitude"
+    ],
+    "answer": "Magnitude",
+    "skill": "Linear Algebra"
+  },
+  {
+    "question": "Which chart is best for comparing categories?",
+    "options": [
+      "Bar Chart",
+      "Histogram",
+      "Scatter Plot",
+      "Heatmap"
+    ],
+    "answer": "Bar Chart",
+    "skill": "Data Visualization"
+  },
+  {
+    "question": "Which visualization shows relationship between two variables?",
+    "options": [
+      "Pie Chart",
+      "Scatter Plot",
+      "Histogram",
+      "Box Plot"
+    ],
+    "answer": "Scatter Plot",
+    "skill": "Data Visualization"
+  },
+  {
+    "question": "Which SQL keyword sorts query results?",
+    "options": [
+      "GROUP BY",
+      "WHERE",
+      "ORDER BY",
+      "FILTER"
+    ],
+    "answer": "ORDER BY",
+    "skill": "SQL"
+  },
+  {
+    "question": "Which SQL clause groups rows with similar values?",
+    "options": [
+      "ORDER BY",
+      "WHERE",
+      "LIMIT",
+      "GROUP BY"
+    ],
+    "answer": "GROUP BY",
+    "skill": "SQL"
+  },
+  {
+    "question": "Which ML technique predicts continuous values?",
+    "options": [
+      "Regression",
+      "Classification",
+      "Clustering",
+      "Association"
+    ],
+    "answer": "Regression",
+    "skill": "Machine Learning"
+  },
+  {
+    "question": "Which algorithm groups similar data points?",
+    "options": [
+      "Logistic Regression",
+      "K-Means",
+      "Decision Tree",
+      "Naive Bayes"
+    ],
+    "answer": "K-Means",
+    "skill": "Machine Learning"
+  },
+  {
+    "question": "Which step removes duplicate or missing data?",
+    "options": [
+      "Feature Scaling",
+      "Encoding",
+      "Data Cleaning",
+      "Model Training"
+    ],
+    "answer": "Data Cleaning",
+    "skill": "Data Cleaning"
+  },
+  {
+    "question": "Which tool is commonly used for cleaning tabular data in Python?",
+    "options": [
+      "React",
+      "TensorFlow",
+      "Docker",
+      "Pandas"
+    ],
+    "answer": "Pandas",
+    "skill": "Data Cleaning"
+  },
+  {
+    "question": "What is feature engineering?",
+    "options": [
+      "Creating new input variables",
+      "Training a neural network",
+      "Deploying models",
+      "Collecting raw data"
+    ],
+    "answer": "Creating new input variables",
+    "skill": "Feature Engineering"
+  },
+  {
+    "question": "Which process transforms raw data into useful features?",
+    "options": [
+      "Visualization",
+      "Feature Engineering",
+      "Scraping",
+      "Deployment"
+    ],
+    "answer": "Feature Engineering",
+    "skill": "Feature Engineering"
+  },
+  {
+    "question": "Which metric measures classification accuracy?",
+    "options": [
+      "RMSE",
+      "MAE",
+      "Accuracy",
+      "MSE"
+    ],
+    "answer": "Accuracy",
+    "skill": "Model Evaluation"
+  },
+  {
+    "question": "Which technique tests model performance on unseen data?",
+    "options": [
+      "Normalization",
+      "Encoding",
+      "Sampling",
+      "Cross Validation"
+    ],
+    "answer": "Cross Validation",
+    "skill": "Model Evaluation"
+  },
+  {
+    "question": "Which neural network type processes images effectively?",
+    "options": [
+      "CNN",
+      "RNN",
+      "SVM",
+      "KNN"
+    ],
+    "answer": "CNN",
+    "skill": "Deep Learning"
+  },
+  {
+    "question": "Which library is popular for deep learning?",
+    "options": [
+      "NumPy",
+      "TensorFlow",
+      "Bootstrap",
+      "Express"
+    ],
+    "answer": "TensorFlow",
+    "skill": "Deep Learning"
+  },
+  {
+    "question": "Which tag defines a paragraph in HTML?",
+    "options": [
+      "<div>",
+      "<span>",
+      "<p>",
+      "<section>"
+    ],
+    "answer": "<p>",
+    "skill": "HTML"
+  },
+  {
+    "question": "Which tag is used for images in HTML?",
+    "options": [
+      "<image>",
+      "<src>",
+      "<picture>",
+      "<img>"
+    ],
+    "answer": "<img>",
+    "skill": "HTML"
+  },
+  {
+    "question": "Which CSS property changes text color?",
+    "options": [
+      "color",
+      "background",
+      "font-style",
+      "align"
+    ],
+    "answer": "color",
+    "skill": "CSS"
+  },
+  {
+    "question": "Which CSS property controls spacing inside elements?",
+    "options": [
+      "margin",
+      "padding",
+      "border",
+      "display"
+    ],
+    "answer": "padding",
+    "skill": "CSS"
+  },
+  {
+    "question": "Which language runs in the browser?",
+    "options": [
+      "Python",
+      "Java",
+      "JavaScript",
+      "C++"
+    ],
+    "answer": "JavaScript",
+    "skill": "JavaScript"
+  },
+  {
+    "question": "Which JS keyword declares a block-scoped variable?",
+    "options": [
+      "var",
+      "define",
+      "constvar",
+      "let"
+    ],
+    "answer": "let",
+    "skill": "JavaScript"
+  },
+  {
+    "question": "What does DOM stand for?",
+    "options": [
+      "Document Object Model",
+      "Data Object Management",
+      "Dynamic Output Method",
+      "Document Output Model"
+    ],
+    "answer": "Document Object Model",
+    "skill": "DOM Manipulation"
+  },
+  {
+    "question": "Which method selects an element by ID?",
+    "options": [
+      "queryClass",
+      "getElementById",
+      "selectElement",
+      "getNode"
+    ],
+    "answer": "getElementById",
+    "skill": "DOM Manipulation"
+  },
+  {
+    "question": "What ensures websites work on mobile screens?",
+    "options": [
+      "Server Rendering",
+      "Database Indexing",
+      "Responsive Design",
+      "Code Splitting"
+    ],
+    "answer": "Responsive Design",
+    "skill": "Responsive Design"
+  },
+  {
+    "question": "Which CSS unit is commonly used in responsive layouts?",
+    "options": [
+      "px",
+      "cm",
+      "mm",
+      "%"
+    ],
+    "answer": "%",
+    "skill": "Responsive Design"
+  },
+  {
+    "question": "Which library is used to build UI components?",
+    "options": [
+      "React",
+      "Flask",
+      "Spring",
+      "Django"
+    ],
+    "answer": "React",
+    "skill": "React"
+  },
+  {
+    "question": "Which React hook manages state?",
+    "options": [
+      "useEffect",
+      "useState",
+      "useRef",
+      "useMemo"
+    ],
+    "answer": "useState",
+    "skill": "React"
+  },
+  {
+    "question": "Which concept manages application state in large apps?",
+    "options": [
+      "Routing",
+      "Rendering",
+      "State Management",
+      "Compilation"
+    ],
+    "answer": "State Management",
+    "skill": "State Management"
+  },
+  {
+    "question": "Which library is commonly used for React state management?",
+    "options": [
+      "NumPy",
+      "Docker",
+      "Bootstrap",
+      "Redux"
+    ],
+    "answer": "Redux",
+    "skill": "State Management"
+  },
+  {
+    "question": "What does API integration allow?",
+    "options": [
+      "Communication between services",
+      "Faster CSS styling",
+      "Better HTML rendering",
+      "Local file storage"
+    ],
+    "answer": "Communication between services",
+    "skill": "API Integration"
+  },
+  {
+    "question": "Which method retrieves API data in JavaScript?",
+    "options": [
+      "render",
+      "fetch",
+      "build",
+      "compile"
+    ],
+    "answer": "fetch",
+    "skill": "API Integration"
+  },
+  {
+    "question": "Which technique improves website load speed?",
+    "options": [
+      "Hardcoding",
+      "Inline CSS",
+      "Lazy Loading",
+      "Blocking scripts"
+    ],
+    "answer": "Lazy Loading",
+    "skill": "Web Performance"
+  },
+  {
+    "question": "Which tool measures website performance?",
+    "options": [
+      "Photoshop",
+      "Docker",
+      "Excel",
+      "Lighthouse"
+    ],
+    "answer": "Lighthouse",
+    "skill": "Web Performance"
+  },
+  {
+    "question": "What does accessibility ensure?",
+    "options": [
+      "Websites usable by all users",
+      "Faster servers",
+      "Better SEO ranking",
+      "More animations"
+    ],
+    "answer": "Websites usable by all users",
+    "skill": "Accessibility"
+  },
+  {
+    "question": "Which attribute helps screen readers?",
+    "options": [
+      "alt-style",
+      "aria-label",
+      "screen-tag",
+      "voice-id"
+    ],
+    "answer": "aria-label",
+    "skill": "Accessibility"
+  },
+  {
+    "question": "Which runtime executes JavaScript on the server?",
+    "options": [
+      "Apache",
+      "Docker",
+      "Node.js",
+      "MongoDB"
+    ],
+    "answer": "Node.js",
+    "skill": "Node.js"
+  },
+  {
+    "question": "Which command installs Node packages?",
+    "options": [
+      "node add",
+      "pkg install",
+      "npm run",
+      "npm install"
+    ],
+    "answer": "npm install",
+    "skill": "Node.js"
+  },
+  {
+    "question": "Which framework is commonly used with Node.js?",
+    "options": [
+      "Express.js",
+      "Django",
+      "Laravel",
+      "Spring"
+    ],
+    "answer": "Express.js",
+    "skill": "Express.js"
+  },
+  {
+    "question": "Express.js is mainly used for?",
+    "options": [
+      "Designing UI",
+      "Building APIs",
+      "Training ML models",
+      "Creating databases"
+    ],
+    "answer": "Building APIs",
+    "skill": "Express.js"
+  },
+  {
+    "question": "What does REST stand for?",
+    "options": [
+      "Remote Execution Standard Tool",
+      "Resource Encoding System Transfer",
+      "Representational State Transfer",
+      "Runtime Event Service Type"
+    ],
+    "answer": "Representational State Transfer",
+    "skill": "REST APIs"
+  },
+  {
+    "question": "Which HTTP method retrieves data?",
+    "options": [
+      "POST",
+      "DELETE",
+      "PUT",
+      "GET"
+    ],
+    "answer": "GET",
+    "skill": "REST APIs"
+  },
+  {
+    "question": "What verifies user identity?",
+    "options": [
+      "Authentication",
+      "Authorization",
+      "Caching",
+      "Encryption"
+    ],
+    "answer": "Authentication",
+    "skill": "Authentication"
+  },
+  {
+    "question": "Which method is widely used for secure login tokens?",
+    "options": [
+      "XML",
+      "JWT",
+      "CSV",
+      "HTTP"
+    ],
+    "answer": "JWT",
+    "skill": "Authentication"
+  },
+  {
+    "question": "Which database type stores documents?",
+    "options": [
+      "MySQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Oracle"
+    ],
+    "answer": "MongoDB",
+    "skill": "MongoDB"
+  },
+  {
+    "question": "MongoDB stores data in which format?",
+    "options": [
+      "Tables",
+      "Graphs",
+      "Binary trees",
+      "JSON-like documents"
+    ],
+    "answer": "JSON-like documents",
+    "skill": "MongoDB"
+  },
+  {
+    "question": "What improves repeated data access speed?",
+    "options": [
+      "Caching",
+      "Compilation",
+      "Minification",
+      "Encryption"
+    ],
+    "answer": "Caching",
+    "skill": "Caching"
+  },
+  {
+    "question": "Which tool is commonly used for caching?",
+    "options": [
+      "React",
+      "Redis",
+      "Flask",
+      "TensorFlow"
+    ],
+    "answer": "Redis",
+    "skill": "Caching"
+  },
+  {
+    "skill": "Linux",
+    "question": "Which command lists running processes?",
+    "options": [
+      "pwd",
+      "mkdir",
+      "ps",
+      "cd"
+    ],
+    "answer": "ps"
+  },
+  {
+    "skill": "Docker",
+    "question": "What describes the steps to build a container image?",
+    "options": [
+      "Pod",
+      "Volume",
+      "Service",
+      "Dockerfile"
+    ],
+    "answer": "Dockerfile"
+  },
+  {
+    "skill": "Kubernetes",
+    "question": "Which resource maintains the requested replica count for an application rollout?",
+    "options": [
+      "Deployment",
+      "Secret",
+      "ConfigMap",
+      "Ingress"
+    ],
+    "answer": "Deployment"
+  },
+  {
+    "skill": "CI/CD",
+    "question": "Which step catches regressions before a merge?",
+    "options": [
+      "Manual tagging",
+      "Automated tests",
+      "Log rotation",
+      "Deleting the build cache"
+    ],
+    "answer": "Automated tests"
+  },
+  {
+    "skill": "AWS",
+    "question": "Which AWS service stores objects in buckets?",
+    "options": [
+      "EC2",
+      "RDS",
+      "S3",
+      "Lambda"
+    ],
+    "answer": "S3"
+  },
+  {
+    "skill": "Infrastructure as Code",
+    "question": "Which Terraform command previews proposed changes?",
+    "options": [
+      "terraform apply",
+      "terraform init",
+      "terraform fmt",
+      "terraform plan"
+    ],
+    "answer": "terraform plan"
+  },
+  {
+    "skill": "Monitoring",
+    "question": "What indicates how long requests take?",
+    "options": [
+      "Latency",
+      "Throughput",
+      "Disk size",
+      "Replica count"
+    ],
+    "answer": "Latency"
+  },
+  {
+    "skill": "Networking",
+    "question": "What maps a domain name to an IP address?",
+    "options": [
+      "SSH",
+      "DNS",
+      "FTP",
+      "NTP"
+    ],
+    "answer": "DNS"
+  },
+  {
+    "skill": "Scripting",
+    "question": "Which exit status usually means a shell command succeeded?",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "127"
+    ],
+    "answer": "0"
+  },
+  {
+    "skill": "Security",
+    "question": "Which principle grants only permissions needed for a task?",
+    "options": [
+      "Shared administration",
+      "Default allow",
+      "Global access",
+      "Least privilege"
+    ],
+    "answer": "Least privilege"
+  },
+  {
+    "skill": "Azure",
+    "question": "Which Azure service stores unstructured objects?",
+    "options": [
+      "Blob Storage",
+      "Azure Functions",
+      "Azure SQL",
+      "Azure DNS"
+    ],
+    "answer": "Blob Storage"
+  },
+  {
+    "skill": "Cloud Architecture",
+    "question": "Which design limits the effect of losing one availability zone?",
+    "options": [
+      "A single larger VM",
+      "Replicas in multiple zones",
+      "One local disk",
+      "A longer timeout"
+    ],
+    "answer": "Replicas in multiple zones"
+  },
+  {
+    "skill": "Automation",
+    "question": "What does an idempotent deployment do when repeated with identical inputs?",
+    "options": [
+      "Duplicates every resource",
+      "Changes region each time",
+      "Converges on the same desired state",
+      "Always forces a reboot"
+    ],
+    "answer": "Converges on the same desired state"
+  },
+  {
+    "skill": "AWS",
+    "question": "Which AWS service runs functions without provisioning servers?",
+    "options": [
+      "Route 53",
+      "CloudFront",
+      "VPC",
+      "Lambda"
+    ],
+    "answer": "Lambda"
+  },
+  {
+    "skill": "Kubernetes",
+    "question": "Which object provides a stable endpoint for a set of pods?",
+    "options": [
+      "Service",
+      "Namespace",
+      "Job",
+      "Secret"
+    ],
+    "answer": "Service"
+  },
+  {
+    "skill": "Cloud Architecture",
+    "question": "What is horizontal scaling?",
+    "options": [
+      "Increasing memory on one instance",
+      "Adding more instances",
+      "Increasing CPU on one instance",
+      "Using a larger disk"
+    ],
+    "answer": "Adding more instances"
+  }
 ]

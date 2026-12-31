@@ -4,54 +4,65 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 import numpy as np
 import json
 import os
-import pickle
+
 from flask_cors import CORS
-import joblib
+
 
 app = Flask(__name__)
 CORS(app, resources={r"/*": {"origins": "*"}})
 
-# ------------------------------
-# 1. Skill List
-# ------------------------------
-skill_names = [
-    "Python", "Java", "C++", "HTML", "CSS", "JavaScript", "React", "Angular", "Node.js",
-    "Django", "Flask", "Machine Learning", "Deep Learning", "Data Science", "SQL",
-    "MongoDB", "AWS", "Docker", "Kubernetes", "Git", "Linux", "TensorFlow", "PyTorch",
-    "Computer Vision", "NLP", "Data Analysis", "AI", "DevOps", "Frontend", "Backend",
-    "Cloud Computing", "Cybersecurity", "Blockchain", "Flutter", "Android", "iOS",
-    "Testing", "Automation", "REST API", "Express", "UI/UX Design", "TypeScript",
-    "Kotlin", "Swift", "PostgreSQL", "MySQL", "Firebase", "Redis", "Kafka", "Spark",
-    "Hadoop", "ETL", "Airflow", "Terraform", "CI/CD", "Jenkins", "Ansible", "Bash",
-    "Scikit-learn", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Tableau", "Power BI",
-    "Excel", "Figma", "Adobe XD", "Solidity", "Web3.js", "Unity", "C#", "Unreal Engine",
-    "MQTT", "Arduino", "Raspberry Pi", "IoT", "Microcontrollers", "Networking",
-    "Penetration Testing", "SIEM", "Firewalls", "Encryption", "JWT", "OAuth",
-    "GraphQL", "gRPC", "Microservices", "System Design", "Agile", "Scrum", "JIRA",
-    "Postman", "Selenium", "JMeter", "GitHub Actions", "GitLab CI", "Helm", "GCP", "Azure"
-]
+from pathlib import Path
+import re
+import http.client
+from urllib.parse import urlsplit
 
-# Build TF-IDF skill index (very lightweight)
-print("⚙️ Building skill index...")
-vectorizer_skills = TfidfVectorizer(analyzer='char_wb', ngram_range=(2, 4))
-skill_embs = vectorizer_skills.fit_transform(skill_names)
-print("✅ Skill index ready!")
+@app.before_request
+def require_account():
+    if request.method == 'OPTIONS' or request.path == '/':
+        return None
+    header = request.headers.get('Authorization', '')
+    if not header.startswith('Bearer ') or len(header) > 4096:
+        return jsonify(message='Please sign in.'), 401
+    auth = urlsplit(os.environ.get('EDUOS_AUTH_ORIGIN', 'http://127.0.0.1:5010'))
+    if auth.scheme != 'https' and auth.hostname != '127.0.0.1':
+        return jsonify(message='Invalid account service configuration.'), 503
+    client = http.client.HTTPSConnection if auth.scheme == 'https' else http.client.HTTPConnection
+    conn = client(auth.hostname, auth.port, timeout=5)
+    try:
+        conn.request('GET', '/api/session', headers={'Authorization':header})
+        result = conn.getresponse()
+        if result.status == 401:
+            return jsonify(message='Please sign in again.'), 401
+        if result.status != 200 or json.loads(result.read()).get('signedIn') is not True:
+            return jsonify(message='Account verification unavailable.'), 503
+    except (OSError, ValueError, http.client.HTTPException):
+        return jsonify(message='Account verification unavailable.'), 503
+    finally:
+        conn.close()
 
-# ------------------------------
-# 2. Load Career Model
-# ------------------------------
-try:
-    model = pickle.load(open("career_model.pkl", "rb"))
-    vectorizer = pickle.load(open("vectorizer.pkl", "rb"))
-    print("✅ Career model loaded!")
-except Exception as e:
-    print("⚠️ Could not load model:", e)
-    model = None
-    vectorizer = None
 
-# ------------------------------
-# 3. Dummy Students
-# ------------------------------
+with Path(__file__).with_name('career_skills.json').open() as catalog:
+    career_data = json.load(catalog)
+
+def key(name):
+    value = re.sub(r'[.\s-]+', '', name.lower())
+    return {'expressjs':'express','reactjs':'react','restapis':'restapi',
+            'restfulapis':'restapi','restfulapi':'restapi','naturallanguageprocessing':'nlp',
+            'html5':'html','css3':'css','js':'javascript','ml':'machinelearning',
+            'sklearn':'scikitlearn','golang':'go'}.get(value, value)
+
+# Each catalog row represents one role. Fit on skill labels, preserving C++ and C#.
+def tokenize(skills):
+    return [key(s) for s in skills]
+
+roles = list(career_data)
+vectorizer = TfidfVectorizer(analyzer=tokenize, binary=True)
+profiles = vectorizer.fit_transform([career_data[r]['required_skills'] for r in roles])
+
+def nearest(skills):
+    scores = cosine_similarity(vectorizer.transform([skills]), profiles)[0]
+    return [roles[i] for i in np.argsort(-scores, kind='stable') if scores[i] > 0]
+
 students = [
     {"studentId":"S1","jobRole":"Data Scientist","quizScore":85,"responseTime":120,"resourcesUsed":["R1","R2","R3"]},
     {"studentId":"S2","jobRole":"Frontend Developer","quizScore":70,"responseTime":150,"resourcesUsed":["R4","R5"]},
@@ -70,49 +81,31 @@ students = [
 @app.route("/")
 def home():
     return "EDUOS ML API is running 🚀"
-@app.route("/recommend-skills", methods=["POST"])
+@app.post('/recommend-skills')
 def recommend_skills():
     data = request.get_json()
-    extracted_skills = data.get("skills", [])
-    if not extracted_skills:
-        return jsonify({"success": False, "message": "No skills provided"}), 400
+    skills = data.get('skills', [])
+    if not skills:
+        return jsonify(success=False, message='Provide skills'), 400
+    known = set(tokenize(skills))
+    role = data.get('target_role')
+    ranked = [role] if role in career_data else nearest(skills)[:2]
+    suggestions = []
+    for role in ranked:
+        info = career_data[role]
+        for skill, _ in sorted(zip(info['required_skills'], info['importance']), key=lambda item: -item[1]):
+            if key(skill) not in known:
+                suggestions.append(skill)
+                known.add(key(skill))
+    return jsonify(success=True, input_skills=skills, recommended_skills=suggestions[:8])
 
-    print(f"🧠 Received skills: {extracted_skills}")
-
-    query_embs = vectorizer_skills.transform(extracted_skills)
-    similarities = cosine_similarity(query_embs, skill_embs)
-
-    recommended = set()
-    for sim_row in similarities:
-        top_indices = np.argsort(sim_row)[::-1][:5]
-        for idx in top_indices:
-            recommended.add(skill_names[idx])
-
-    recommended = list(recommended - set(extracted_skills))
-
-    return jsonify({
-        "success": True,
-        "input_skills": extracted_skills,
-        "recommended_skills": recommended
-    })
-
-
-@app.route('/predict-career', methods=['POST'])
+@app.post('/predict-career')
 def predict_career():
-    try:
-        data = request.get_json()
-        skills = data.get("skills", [])
-        if not skills:
-            return jsonify({"success": False, "message": "Please provide skills"}), 400
-
-        skill_text = " ".join(skills)
-        X = vectorizer.transform([skill_text])
-        prediction = model.predict(X)[0]
-
-        return jsonify({"success": True, "predicted_role": prediction})
-    except Exception as e:
-        return jsonify({"success": False, "error": str(e)}), 500
-
+    skills = request.get_json().get('skills', [])
+    if not skills:
+        return jsonify(success=False, message='Provide skills'), 400
+    ranked = nearest(skills)
+    return jsonify(success=True, predicted_role=ranked[0] if ranked else '')
 
 def compute_score(student):
     return 0.7 * (student["quizScore"] / 100) + 0.3 * (1 - student["responseTime"] / 300)
@@ -142,30 +135,27 @@ def recommend():
     return jsonify({"recommendedResources": recommended_sorted})
 
 
-with open("career_skills.json", "r") as f:
-    career_data = json.load(f)
-
 @app.route('/api/skills/gap', methods=['POST'])
 def skill_gap_analysis():
     try:
         data = request.get_json()
-        user_skills = [s.strip().lower() for s in data.get("skills", [])]
+        user_skills = set(tokenize(data.get("skills", [])))
         target_role = data.get("target_role")
 
         if not target_role or target_role not in career_data:
             return jsonify({"error": "Invalid or missing target_role"}), 400
 
         role_info = career_data[target_role]
-        required_skills = [s.lower() for s in role_info["required_skills"]]
+        required_skills = role_info["required_skills"]
         importance = role_info["importance"]
 
-        matched_skills = [s for s in required_skills if s in user_skills]
-        missing_skills = [s for s in required_skills if s not in user_skills]
+        matched_skills = [s for s in required_skills if key(s) in user_skills]
+        missing_skills = [s for s in required_skills if key(s) not in user_skills]
         readiness = round((len(matched_skills) / len(required_skills)) * 100, 2)
 
         missing_details = []
         for i, skill in enumerate(required_skills):
-            if skill not in user_skills:
+            if key(skill) not in user_skills:
                 missing_details.append({"skill": skill, "importance": importance[i]})
 
         return jsonify({
@@ -192,27 +182,15 @@ def forecast_growth():
     certs = int(data.get("certifications", 0))
     learning_rate = len(skills) / (exp + 1)
 
-    role_skill_map = {
-        "Data Scientist": ["Python", "R", "Machine Learning", "Pandas", "NumPy", "Statistics", "SQL", "TensorFlow"],
-        "Backend Developer": ["Python", "Java", "Node.js", "Express", "SQL", "MongoDB", "Docker", "Git"],
-        "Frontend Developer": ["HTML", "CSS", "JavaScript", "React", "Angular", "TypeScript", "Bootstrap"],
-        "Full Stack Developer": ["HTML", "CSS", "JavaScript", "React", "Node.js", "MongoDB", "SQL", "Git"],
-        "Machine Learning Engineer": ["Python", "TensorFlow", "PyTorch", "Machine Learning", "Deep Learning", "SQL"],
-        "Cloud Engineer": ["AWS", "Azure", "Docker", "Kubernetes", "Linux", "Terraform", "CI/CD"],
-        "Cybersecurity Analyst": ["Network Security", "Penetration Testing", "Linux", "Firewalls", "SIEM"],
-        "DevOps Engineer": ["Linux", "Docker", "Kubernetes", "Jenkins", "AWS", "Terraform", "CI/CD", "Git"],
-        "Android Developer": ["Kotlin", "Java", "Android Studio", "Firebase", "REST API", "Git"],
-        "Data Engineer": ["Python", "Spark", "Hadoop", "ETL", "SQL", "Airflow", "Kafka"],
-    }
-
-    role_skills = role_skill_map.get(target_role, [])
+    skills = set(tokenize(skills))
+    role_skills = career_data.get(target_role, {}).get("required_skills", [])
     total_skills = len(role_skills)
 
     if total_skills == 0:
         return jsonify({"error": "Unknown or unmapped role"}), 400
 
-    matching_skills = [s for s in role_skills if s in skills]
-    missing_skills = [s for s in role_skills if s not in skills]
+    matching_skills = [s for s in role_skills if key(s) in skills]
+    missing_skills = [s for s in role_skills if key(s) not in skills]
     skill_coverage = len(matching_skills) / total_skills
 
     readiness = (

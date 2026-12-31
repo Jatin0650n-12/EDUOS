@@ -1,0 +1,142 @@
+.copilotContainer {
+  max-width: 700px;
+  width: 95%;
+  margin: 16px auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  height: 80vh;
+  background: #ffffff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.chatWindow {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(to bottom, #fefefe, #f5f5f5);
+  scroll-behavior: smooth;
+}
+
+.chatMessage {
+  padding: 12px 16px;
+  max-width: 75%;
+  word-wrap: break-word;
+  border-radius: 24px;
+  position: relative;
+  font-size: 1rem;
+  line-height: 1.4;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.user {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+}
+
+.copilot {
+  background: linear-gradient(135deg, #e0e0e0, #f2f2f2);
+  color: #333;
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+}
+
+.chatInput {
+  display: flex;
+  padding: 12px;
+  border-top: 1px solid #ddd;
+  background: #fafafa;
+  gap: 8px;
+}
+
+.chatInput input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 24px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.chatInput input:focus {
+  border-color: #4facfe;
+}
+
+.chatInput button {
+  padding: 0 20px;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.chatInput button:hover {
+  background: linear-gradient(135deg, #00f2fe, #4facfe);
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .copilotContainer {
+    height: 70vh;
+    padding: 8px;
+  }
+
+  .chatMessage {
+    max-width: 85%;
+    font-size: 0.95rem;
+  }
+
+  .chatInput input {
+    font-size: 0.95rem;
+  }
+
+  .chatInput button {
+    padding: 0 16px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .copilotContainer {
+    height: 65vh;
+  }
+
+  .chatMessage {
+    max-width: 90%;
+    font-size: 0.9rem;
+  }
+
+  .chatInput input {
+    padding: 10px 12px;
+  }
+
+  .chatInput button {
+    padding: 0 12px;
+  }
+}
+
+.chatMessage { white-space: pre-wrap; flex-shrink: 0; }
+.chatInput input { min-width: 0; }
+.chatInput button:disabled { opacity: .6; cursor: default; }

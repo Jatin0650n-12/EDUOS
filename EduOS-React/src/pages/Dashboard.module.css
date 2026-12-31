@@ -1,0 +1,41 @@
+.page {background:#f6f9fd;min-height:100vh;color:#132d4e;padding:32px 4% 60px;font-family:system-ui,sans-serif}
+.wrap {max-width:1060px;margin:auto}
+.heading,.row,.uploadForm,.gapSection,.heading span,.picker {display:flex;align-items:center;gap:14px}
+.heading {justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.heading h1 {font-size:30px;letter-spacing:-1px}
+.heading span {gap:6px;font-size:14px;color:#33615e}
+.panel,.insights {background:white;border:1px solid #dbe5f1;border-radius:18px;box-shadow:0 4px 14px #16395d08;padding:20px 24px}
+.picker {position:relative;flex:1;min-width:0;padding:14px 18px;border-radius:12px;border:1px dashed #90afd6;background:#f6faff;color:#1857ad;cursor:pointer;overflow-wrap:anywhere}
+.picker:hover,.picker:focus-within {background:#eaf4ff;border-color:#1857bd}
+.picker input {position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.page small {display:block;margin-top:4px;font-size:13px;color:#586d86}
+.row {border-top:1px solid #e4ebf4;margin-top:18px;padding-top:18px}
+.name {flex:1;min-width:0;overflow-wrap:anywhere}
+.type {font-size:11px;font-weight:750;letter-spacing:.5px;padding:13px 8px;color:#0d6d68;background:#ddf7f3;border-radius:9px}
+.button,.roleDropdown {padding:0 18px;min-height:42px;font:600 14px system-ui;border-radius:9px;cursor:pointer;border:1px solid transparent}
+.button {background:#1857bd;color:white}
+.button:hover:not(:disabled) {background:#123f90}
+.button:disabled {background:#e7edf5;color:#54677e;cursor:default}
+.insights {margin-top:20px;border-left:4px solid #12998e}
+.insights h2 {font-size:21px}
+.insights p {color:#506883;margin:5px 0 16px;font-size:14px;overflow-wrap:anywhere}
+.roleDropdown {background:white;color:#17375d;border-color:#bbcadf;flex:1;min-width:0}
+.forecastBtn:not(:disabled) {background:#08776e}
+.error,.success {margin-top:12px;color:#ad2734}
+.success {color:#056b56}
+.wrap :global(.edu-samples) {padding:0;margin:28px 0 0}
+.wrap :global(.sample-grid) {grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wrap article {overflow-wrap:anywhere}
+@media(max-width:790px){
+ .wrap :global(.sample-grid) {grid-template-columns:1fr}
+ .gapSection {flex-wrap:wrap}
+ .roleDropdown {flex-basis:100%}
+ .gapSection button {flex:1}
+}
+@media(max-width:550px){
+ .page {padding-top:20px}
+ .heading {gap:5px}
+ .panel,.insights {padding:16px}
+ .uploadForm,.row,.gapSection {flex-wrap:wrap;gap:10px}
+ .picker,.button,.gapSection button {flex-basis:100%}
+}

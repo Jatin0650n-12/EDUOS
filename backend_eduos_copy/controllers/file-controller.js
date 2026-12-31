@@ -11,18 +11,7 @@ const ALLOWED_MIMETYPES = [
 ];
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
 
-// simple metadata schema for uploaded files
-const fileSchema = new mongoose.Schema({
-  originalName: { type: String, required: true },
-  filename: { type: String, required: true },
-  gridFsId: { type: mongoose.Schema.Types.ObjectId, required: true },
-  size: { type: Number, required: true },
-  mimeType: { type: String, required: true },
-  uploadedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-  uploadedAt: { type: Date, default: Date.now }
-});
-const UploadedFile = mongoose.models.UploadedFile || mongoose.model('UploadedFile', fileSchema);
-
+const UploadedFile = require('../models/private-resume');
 // multer memory storage
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -47,7 +36,7 @@ const uploadFile = (req, res) => {
       const db = mongoose.connection.db;
       if (!db) return res.status(500).json({ success: false, message: 'Database not connected' });
 
-      const bucket = new mongoose.mongo.GridFSBucket(db, { bucketName: 'uploads' });
+      const bucket = new mongoose.mongo.GridFSBucket(db, { bucketName: 'privateResumes' });
 
       const { originalname, buffer, mimetype, size } = req.file;
       const safeName = originalname.replace(/\s+/g, '_').replace(/[^\w\-.]/g, '');
@@ -60,7 +49,7 @@ const uploadFile = (req, res) => {
 
       const uploadStream = bucket.openUploadStream(filename, {
         contentType: mimetype,
-        metadata: { originalName: originalname, uploadedBy: req.user ? (req.user.id || req.user.sub || req.user._id) : undefined }
+        metadata: { originalName: originalname, uploadedBy: req.owner._id }
       });
 
       readable.pipe(uploadStream)
@@ -75,7 +64,7 @@ const uploadFile = (req, res) => {
               gridFsId: uploadStream.id,
               size,
               mimeType: mimetype,
-              uploadedBy: req.user ? (req.user.id || req.user.sub || req.user._id) : undefined
+              uploadedBy: req.owner._id
             });
             const saved = await doc.save();
             return res.status(201).json({
@@ -107,13 +96,10 @@ const uploadFile = (req, res) => {
 
 const getAllFiles = async (req, res) => {
   try {
-    const files = await UploadedFile.find().sort({ uploadedAt: -1 });
-    if (!files.length) {
-      return res.status(404).json({ success: false, message: 'No files found.' });
-    }
-
+    const files = await UploadedFile.find({ uploadedBy: req.owner._id }).sort({ uploadedAt: -1 });
     return res.status(200).json({
       success: true,
+      username: req.owner.username,
       count: files.length,
       data: files
     });
@@ -131,13 +117,13 @@ const downloadFile = async (req, res) => {
   try {
     const fileId = new mongoose.Types.ObjectId(req.params.id);
 
-    const db = mongoose.connection.db;
-    const bucket = new mongoose.mongo.GridFSBucket(db, { bucketName: 'uploads' });
-
-    const files = await UploadedFile.findOne({ gridFsId: fileId });
+    const files = await UploadedFile.findOne({ gridFsId: fileId, uploadedBy: req.owner._id });
     if (!files) {
       return res.status(404).json({ success: false, message: 'File not found.' });
     }
+
+    const db = mongoose.connection.db;
+    const bucket = new mongoose.mongo.GridFSBucket(db, { bucketName: 'privateResumes' });
 
     res.set({
       'Content-Type': files.mimeType,

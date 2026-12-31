@@ -1,0 +1,18 @@
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+mongoose.set('autoCreate', false);
+mongoose.set('autoIndex', false);
+require('dotenv').config();
+const connect = require('./database/db');
+const requireAccount = require('./middlewares/resume-owner');
+const app = express();
+app.use(cors({ origin: ['http://127.0.0.1:4200', 'http://localhost:4200'] }));
+app.use(express.json({ limit: '8kb' }));
+app.get('/api/session', requireAccount, (req,res) => res.json({signedIn:true}));
+app.use('/api/auth', require('./routes/auth-routes'));
+app.use('/quiz', require('./routes/quiz'));
+app.use('/api/private/files', require('./routes/file-routes'));
+app.use('/api/private/extract', require('./routes/extract-route'));
+app.post('/copilot/ask', requireAccount, require('./controllers/copilot'));
+connect().then(() => app.listen(5010, '127.0.0.1', () => console.log('Local login ready')));

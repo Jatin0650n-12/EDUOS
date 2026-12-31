@@ -7,65 +7,50 @@ require('dotenv').config()
 
 
 const register = async (req, res) => {
-    const { email, name, password, phone, role , username } = req.body;
-
+    const {email, name, password, phone, username} = req.body || {};
+    if (![email,name,password,phone,username].every(v => typeof v === 'string' && v.trim()) ||
+        username.trim().length < 3 || password.length < 6 || !/^\d{10,15}$/.test(phone) ||
+        !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) {
+        return res.status(400).json({success:false,message:'Check your registration details.'});
+    }
+    const duplicate = () => res.status(409).json({success:false,message:'Username or email already in use.'});
     try {
-        // Check if user already exists by username or email
-        
-        const existingUser = await User.findOne({
-            $or: [{ username }, { email }]
-        });
-
-        if (existingUser) {
-            return res.status(200).json({
-                success: false,
-                message: 'Please change the username or email. It is already in use.'
-            });
-        }
-
-        // Validate required fields
-        if (!username || !email || !password || !name || !phone || !role) {
-            return res.status(400).json({
-                success: false,
-                message: 'All fields (username, email, password, name, phone , role) are required.'
-            });
-        }
-
-        //hashing password of the user
-        const salt = await bcrypt.genSalt(10);
-        const hashedPass = await bcrypt.hash(password,salt);
-
-
-        // Create new user
-        const newUser = await User.create({ username, email, password : hashedPass, name, phone  , role});
-
-        return res.status(201).json({
-            success: true,
-            message: 'Acount Created successfully',
-            data: newUser
-        });
-
-    } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: 'Server error',
-            error: error.message
-        });
+        const values = [email.trim(),username.trim()];
+        if (await User.exists({$or:[{email:{$in:values}},{username:{$in:values}}]})
+            .collation({locale:'en',strength:2})) return duplicate();
+        await User.create({ username:username.trim(), email:email.trim().toLowerCase(), name:name.trim(),
+            phone, role:'user', password:await bcrypt.hash(password,10) });
+        return res.status(201).json({success:true,message:'Account created.'});
+    } catch (err) {
+        if (err.code === 11000) return duplicate();
+        return res.status(500).json({success:false,message:'Could not create account.'});
     }
 };
 
 const login = async (req, res) => {
     try {
-        const { username, password } = req.body;
-
-        const userexists = await User.findOne({ username });
-
-        if (!userexists) {
-            return res.status(404).json({
-                success: false,
-                message: `User with ${username} does not exist`
-            });
+        const { username, email, password } = req.body || {};
+        const identifier = username ?? email;
+        if (typeof identifier !== 'string' || !identifier.trim() ||
+            typeof password !== 'string' || !password) {
+            return res.status(400).json({ success: false, message: 'Enter your email or username and password.' });
         }
+
+        const value = identifier.trim();
+        // Preserve exact usernames, including existing email-shaped usernames.
+        let userexists = await User.findOne({ username: value });
+        if (!userexists && value.includes('@')) {
+            userexists = await User.findOne({ email: value });
+            if (!userexists) {
+                const matches = await User.find({ email: value })
+                    .collation({ locale: 'en', strength: 2 }).limit(2);
+                if (matches.length === 1) userexists = matches[0];
+            }
+        }
+        const rejectLogin = () => res.status(401).json({
+            success: false, message: 'Incorrect email, username or password.'
+        });
+        if (!userexists) return rejectLogin();
 
         const checkPass = await bcrypt.compare(password, userexists.password);
 
@@ -85,17 +70,9 @@ const login = async (req, res) => {
             });
         }
 
-        res.status(400).json({
-            success: false,
-            message: 'Invalid password'
-        });
-
+        return rejectLogin();
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: 'Server error',
-            error: error.message
-        });
+        return res.status(500).json({ success: false, message: 'Login unavailable. Please try again.' });
     }
 };
 

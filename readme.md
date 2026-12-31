@@ -22,9 +22,10 @@
 
 ```
 EDUOS/
-├── EduOS/                  # Angular 18 Frontend
+├── EduOS-React/            # React 18 + Vite Frontend
 ├── backend_eduos_copy/     # Node.js + Express Backend
-└── ML_EDUOS_COP/           # Python Flask ML Service
+├── ML_EDUOS_COP/           # Python Flask ML Service
+└── Start-EduOS.command     # One-click local launcher (macOS)
 ```
 
 ---
@@ -33,7 +34,7 @@ EDUOS/
 
 | Layer | Technologies |
 |---|---|
-| Frontend | Angular 18, TypeScript, HTML, CSS |
+| Frontend | React 18, TypeScript, Vite, React Router, CSS Modules |
 | Backend | Node.js, Express.js, JWT, Bcrypt.js, Multer |
 | Database | MongoDB Atlas, GridFS |
 | ML Service | Python, Flask, Sentence-Transformers, Scikit-learn, NumPy, Pandas |
@@ -71,18 +72,20 @@ Create a `.env` file:
 
 ```env
 PORT=5010
-MONGO_URI=your_mongodb_atlas_connection_string
-JWT_SECRET=your_jwt_secret_key
+MONGODB_URI=your_mongodb_atlas_connection_string
+JWT_SECRET_KEY=your_jwt_secret_key
 GROQ_API_KEY=your_groq_api_key
 ```
 
 Start the server:
 
 ```bash
-node app.js
+node login-local.js
 ```
 
-Backend runs on **http://localhost:5010**
+*(For the Render/legacy server entrypoint, run `node app.js`.)*
+
+Backend runs on **http://127.0.0.1:5010**
 
 ---
 
@@ -90,7 +93,9 @@ Backend runs on **http://localhost:5010**
 
 ```bash
 cd ML_EDUOS_COP
-pip install flask flask-cors sentence-transformers scikit-learn numpy pandas joblib
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
 Train the career prediction model:
@@ -103,36 +108,42 @@ python train_model.py
 Start the ML service:
 
 ```bash
-python app.py
+flask --app app run --host 127.0.0.1 --port 5012
 ```
 
-ML service runs on **http://localhost:5001**
+ML service runs on **http://127.0.0.1:5012**
 
 ---
 
-### 4. Frontend Setup (Angular)
+### 4. Frontend Setup (React + Vite)
 
 ```bash
-cd EduOS
+cd EduOS-React
 npm install
-ng serve
+npm run dev
 ```
 
-Frontend runs on **http://localhost:4200**
+Frontend runs on **http://127.0.0.1:4200**
 
 ---
 
 ## 🖥️ Running the Full Application
 
-Open **three terminals** and run each service simultaneously:
+On macOS, once `backend_eduos_copy/.env` and `ML_EDUOS_COP/.venv` are set up, you can run all three services together with:
+
+```bash
+./Start-EduOS.command
+```
+
+Or open **three terminals** and run each service manually:
 
 | Terminal | Command | Port |
 |---|---|---|
-| 1 — ML Service | `cd ML_EDUOS_COP && python app.py` | 5001 |
-| 2 — Backend | `cd backend_eduos_copy && node app.js` | 5010 |
-| 3 — Frontend | `cd EduOS && ng serve` | 4200 |
+| 1 — ML Service | `cd ML_EDUOS_COP && .venv/bin/python -m flask --app app run --host 127.0.0.1 --port 5012` | 5012 |
+| 2 — Backend | `cd backend_eduos_copy && node login-local.js` | 5010 |
+| 3 — Frontend | `cd EduOS-React && npm run dev` | 4200 |
 
-Then open **http://localhost:4200** in your browser.
+Then open **http://127.0.0.1:4200** in your browser.
 
 ---
 
@@ -142,17 +153,18 @@ Then open **http://localhost:4200** in your browser.
 
 | Method | Endpoint | Description |
 |---|---|---|
+| GET | `/api/session` | Check authenticated session |
 | POST | `/api/auth/register` | Register new user |
 | POST | `/api/auth/login` | Login and get JWT token |
-| POST | `/api/files/upload` | Upload resume file |
-| GET | `/api/files/getfiles` | List uploaded files |
-| GET | `/api/extract/:id` | Extract skills from resume |
+| POST | `/api/private/files/upload` | Upload resume file (authenticated) |
+| GET | `/api/private/files/getfiles` | List user's uploaded files (authenticated) |
+| GET | `/api/private/extract/:id` | Extract skills from resume (authenticated) |
 | GET | `/quiz/:role` | Fetch quiz questions by role |
 | POST | `/quiz/submit` | Submit quiz answers |
 | POST | `/roadmap/generate` | Generate AI learning roadmap |
-| POST | `/copilot/ask` | Ask AI learning copilot |
+| POST | `/copilot/ask` | Ask AI learning copilot (authenticated) |
 
-### Python ML Service (Port 5001)
+### Python ML Service (Port 5012)
 
 | Method | Endpoint | Description |
 |---|---|---|

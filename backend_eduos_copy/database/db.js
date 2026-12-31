@@ -1,36 +1,13 @@
-// const mongoose = require('mongoose')
+const mongoose = require('mongoose');
+require('dotenv').config();
 
-// const connectDb  = async () => {
-//     try{
-//         await mongoose.connect('mongodb+srv://hardikmakkar2024_db_user:hardikmakkar2024_db_user@cluster0.sj7doaf.mongodb.net/');
-//         console.log('Db connection successfull');
-//     }catch(error){
-//         console.log('Db connection failed : ', error);
-//         process.exit(1);
-//     }
-// }
-
-
-// module.exports = connectDb
-
-
-const mongoose = require('mongoose')
-
-const connectDb = async () => {
+module.exports = async function connectDb() {
+  if (!process.env.MONGODB_URI) throw new Error('Set MONGODB_URI before starting EduOS');
   try {
-
-    await mongoose.connect(
-      'mongodb+srv://hardikmakkar2024_db_user:hardikmakkar2024_db_user@cluster0.sj7doaf.mongodb.net/eduos'
-    );
-
-    console.log('Db connection successful');
-
-  } catch(error){
-
-    console.log('Db connection failed:', error);
+    await mongoose.connect(process.env.MONGODB_URI);
+    console.log('Database connected');
+  } catch {
+    console.error('Database connection failed. Check MONGODB_URI and database access.');
     process.exit(1);
-
   }
-}
-
-module.exports = connectDb
+};

@@ -3,23 +3,8 @@ const mongoose = require("mongoose");
 const mammoth = require("mammoth");
 const pdfParse = require("pdf-parse"); // <- this should work
 
-const fs = require("fs");
-const path = require("path");
-
-// ========== Mongoose Schema ==========
-const fileSchema = new mongoose.Schema({
-  originalName: { type: String, required: true },
-  filename: { type: String, required: true },
-  gridFsId: { type: mongoose.Schema.Types.ObjectId, required: true },
-  size: { type: Number, required: true },
-  mimeType: { type: String, required: true },
-  uploadedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
-  uploadedAt: { type: Date, default: Date.now },
-});
-
-const UploadedFile =
-  mongoose.models.UploadedFile || mongoose.model("UploadedFile", fileSchema);
-
+const UploadedFile = require('../models/private-resume');
+const { buffer } = require('node:stream/consumers');
 
 const allSkills = [
   // 🧑‍💻 Programming Languages
@@ -81,145 +66,25 @@ function extractSkills(text) {
 
 
 
-// ========== Main Controller Function ==========
-const extractTextFromResume = async (req, res) => {
-  console.log("🟢 [START] Extract Text API called");
-
+async function extractTextFromResume(req, res) {
   try {
-    const fileId = req.params.id;
-    console.log("📁 Received fileId:", fileId);
-
-    // Step 1️⃣ Validate ObjectId
-    if (!mongoose.Types.ObjectId.isValid(fileId)) {
-      console.warn("⚠️ Invalid file ID received");
-      return res
-        .status(400)
-        .json({ success: false, message: "Invalid file ID" });
+    const id = req.params.id;
+    if (!mongoose.isObjectIdOrHexString(id)) return res.sendStatus(404);
+    const file = await UploadedFile.findOne({ gridFsId: id, uploadedBy: req.owner._id });
+    if (!file) return res.sendStatus(404);
+    const bucket = new mongoose.mongo.GridFSBucket(mongoose.connection.db, { bucketName: 'privateResumes' });
+    const bytes = await buffer(bucket.openDownloadStream(file.gridFsId));
+    let text;
+    if (file.mimeType === 'application/pdf') {
+      text = (await pdfParse(bytes)).text;
+    } else if (file.mimeType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+      text = (await mammoth.extractRawText({ buffer: bytes })).value;
+    } else {
+      return res.status(400).json({ message: 'Use PDF or DOCX.' });
     }
-
-    // Step 2️⃣ Verify DB connection
-    const db = mongoose.connection.db;
-    if (!db) {
-      console.error("❌ Database connection not established");
-      return res
-        .status(500)
-        .json({ success: false, message: "Database not connected" });
-    }
-
-    console.log("✅ Database connection found");
-
-    // Step 3️⃣ Create GridFS bucket
-    const bucket = new mongoose.mongo.GridFSBucket(db, {
-      bucketName: "uploads",
-    });
-    console.log("📦 GridFS bucket initialized (uploads)");
-
-    // Step 4️⃣ Find file metadata in UploadedFile collection
-    console.log("🔍 Searching file metadata in UploadedFile...");
-    const fileDoc = await UploadedFile.findOne({
-      gridFsId: new mongoose.Types.ObjectId(fileId),
-    });
-
-    if (!fileDoc) {
-      console.error("❌ File metadata not found for ID:", fileId);
-      return res
-        .status(404)
-        .json({ success: false, message: "File not found in database" });
-    }
-
-    console.log("✅ File metadata found:", {
-      originalName: fileDoc.originalName,
-      mimeType: fileDoc.mimeType,
-      size: fileDoc.size,
-    });
-
-    const mimeType = fileDoc.mimeType;
-    const tempFilePath = path.join(__dirname, "temp_" + fileDoc.originalName);
-    console.log("📝 Temporary file path:", tempFilePath);
-
-    // Step 5️⃣ Stream file from GridFS into a temp local file
-    console.log("📥 Downloading file from GridFS...");
-    const downloadStream = bucket.openDownloadStream(
-      new mongoose.Types.ObjectId(fileId)
-    );
-    const writeStream = fs.createWriteStream(tempFilePath);
-
-    downloadStream.pipe(writeStream);
-
-    // ✅ On successful file download
-    writeStream.on("finish", async () => {
-      console.log("✅ File successfully downloaded from GridFS");
-      try {
-        let text = "";
-
-        console.log("🔍 Starting text extraction for:", mimeType);
-
-        // Step 6️⃣ Parse file based on type
-        if (mimeType === "application/pdf") {
-          console.log("📄 PDF detected — parsing with pdf-parse...");
-          const dataBuffer = fs.readFileSync(tempFilePath);
-        //   const parsed = await pdfParse(dataBuffer);
-        const parsed = await pdfParse.default ? await pdfParse.default(dataBuffer) : await pdfParse(dataBuffer);
-          text = parsed.text;
-          console.log("✅ PDF parsed successfully");
-        } else if (
-          mimeType ===
-          "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-        ) {
-          console.log("📄 DOCX detected — parsing with mammoth...");
-          const result = await mammoth.extractRawText({ path: tempFilePath });
-          text = result.value;
-          console.log("✅ DOCX parsed successfully");
-        } else {
-          console.warn("⚠️ Unsupported file type:", mimeType);
-          return res
-            .status(400)
-            .json({ success: false, message: "Unsupported file type" });
-        }
-
-        // Step 7️⃣ Return response
-        console.log("✅ Text extraction completed, sending response...");
-        res.status(200).json({
-          success: true,
-          message: "Text extracted successfully",
-          fileId,
-          text,
-          skills: extractSkills(text)
-        });
-      } catch (err) {
-        console.error("❌ [Inner Error] During parsing:", err);
-        res.status(500).json({
-          success: false,
-          message: "Error parsing file",
-          error: err.message,
-        });
-      } finally {
-        // Step 8️⃣ Cleanup
-        if (fs.existsSync(tempFilePath)) {
-          fs.unlinkSync(tempFilePath);
-          console.log("🧹 Temporary file deleted:", tempFilePath);
-        }
-        console.log("🟢 [COMPLETE] Extraction process finished");
-      }
-    });
-
-    // ❌ Handle write stream errors
-    writeStream.on("error", (err) => {
-      console.error("❌ WriteStream error:", err);
-      res.status(500).json({
-        success: false,
-        message: "Error writing temp file",
-        error: err.message,
-      });
-    });
-  } catch (err) {
-    console.error("❌ [Outer Error] Extract text failed:", err);
-    return res.status(500).json({
-      success: false,
-      message: "Server error during text extraction",
-      error: err.message,
-    });
+    res.json({ success: true, fileId: id, text, skills: extractSkills(text) });
+  } catch {
+    res.status(500).json({ message: 'Could not read this résumé.' });
   }
-};
-
+}
 module.exports = { extractTextFromResume };

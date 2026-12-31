@@ -1,0 +1,53 @@
+.registerForm {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+    'Open Sans', 'Helvetica Neue', sans-serif;
+  width: 350px;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input,
+.button {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+    'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.button {
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+    Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error small {
+  color: red;
+  font-size: 12px;
+}
+
+.passwordField {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.passwordField .input {
+  flex: 1;
+}
+
+.serverError {
+  color: #d9534f;
+  text-align: center;
+  margin-top: 6px;
+}

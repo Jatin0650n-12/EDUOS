@@ -1,0 +1,105 @@
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.chHeader {
+  background: linear-gradient(90deg, #0ea5a4, #2563eb);
+  color: #fff;
+  padding: 15px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.chHeaderInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logoMark {
+  display: flex;
+  align-items: center;
+}
+
+.logoText {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+  margin-left: 50px;
+}
+
+.navLink {
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navLink:hover {
+  color: #ff7eb3;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.link {
+  color: #fff;
+  font-weight: 500;
+}
+
+.iconLink {
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+}
+
+.logoutBtn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-weight: 500;
+  font-size: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  .nav {
+    margin-left: 20px;
+    gap: 15px;
+  }
+}
+
+.actions { justify-content:center }
+.actions a { white-space:nowrap }
+@media(max-width:1240px){
+ .chHeaderInner,.brand {justify-content:center}
+ .brand {width:100%; flex-wrap:wrap; gap:14px 24px}
+ .nav {margin-left:0}
+}

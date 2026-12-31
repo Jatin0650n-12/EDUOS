@@ -1,0 +1,10 @@
+.edu-samples {max-width:1100px;margin:32px auto;padding:0 4%;font-family:system-ui,sans-serif;color:#183454}
+.edu-samples h2 {font-size:24px; margin-bottom:8px}
+.edu-samples > p {margin:0 0 18px;color:#47637a}
+.edu-samples .sample-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:18px}
+.edu-samples article {display:flex;flex-direction:column;background:#f5faff;border:1px solid #d5e4f3;border-radius:16px;padding:20px}
+.edu-samples article h3 {margin:0 0 6px;color:#155b88;font-size:19px}
+.edu-samples article p {white-space:pre-line;font-size:14px;line-height:1.65;flex:1;margin:12px 0 18px}
+.edu-samples article button {background:#1857bd;color:white;padding:11px;border:0;border-radius:8px;cursor:pointer;font-weight:600}
+.edu-samples article button:hover {background:#104391}
+.edu-samples article button:disabled {opacity:.65;cursor:wait}
