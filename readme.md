@@ -2,6 +2,14 @@
 
 > An AI-powered personalized learning platform that helps students assess their skills, identify career gaps, and follow a structured learning roadmap tailored to their goals.
 
+## 🌐 Live Demo
+
+- **Frontend (React + Vite):** https://eduos-frontend.onrender.com
+- **Backend API (Node.js + Express):** https://backend-eduos.onrender.com
+- **ML Service (Python + Flask):** https://eduos-ml.onrender.com
+
+> *Note: Hosted on Render free tier — the first API request after idle time may take ~30 seconds to wake up.*
+
 ---
 
 ## 🚀 Features
