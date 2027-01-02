@@ -27,8 +27,23 @@ export default function RecommendResult() {
       {!predictedRole && <p role="status">No career match available. Try analyzing your resume again.</p>}
       {predictedRole && (
         <div className={styles.predictionCard}>
-          <h2>Closest career match</h2>
-          <div className={styles.predictedRole}>{predictedRole}</div>
+          <h2>Career matches</h2>
+          <ol className={styles.matches}>
+            {(data.prediction?.top_roles?.length ? data.prediction.top_roles : [{ role: predictedRole, confidence: null }]).map(({ role, confidence }, i) => (
+              <li key={role}>
+                <span className={styles.rank} aria-hidden="true">{i + 1}</span>
+                <span>{role}</span>
+                {confidence !== null && (
+                  <>
+                    <strong>{Number((confidence * 100).toFixed(1))}%</strong>
+                    <span className={styles.track} aria-hidden="true">
+                      <span style={{ width: `${confidence * 100}%` }} />
+                    </span>
+                  </>
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
       )}
 

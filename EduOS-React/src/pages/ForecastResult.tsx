@@ -27,6 +27,9 @@ export default function ForecastResult() {
     <div className={styles.forecastContainer}>
       <h1>🚀 Career Forecast Report</h1>
       <h2>{data.target_role}</h2>
+      <p>Estimates use synthetic training data and skill coverage.
+        {data.role_encoded === false && ' This role was outside the training set, so the estimate uses an average role effect.'}
+      </p>
 
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>

@@ -59,25 +59,72 @@
 }
 
 .predictionCard {
-  background: linear-gradient(135deg, #7c3aed, #4f46e5);
-  padding: 22px 30px;
+  box-sizing: border-box;
+  width: min(100%, 700px);
+  margin: 26px 0;
+  padding: clamp(16px, 4vw, 30px);
+  background: linear-gradient(125deg, #222346, #141f36);
+  border: 1px solid #41466b;
   border-radius: 18px;
-  margin-bottom: 28px;
-  text-align: center;
-  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.5);
-  width: 100%;
-  max-width: 650px;
+  text-align: left;
 }
 
 .predictionCard h2 {
-  margin-bottom: 10px;
+  margin: 0 0 22px;
   font-size: 22px;
-  color: white;
 }
 
-.predictedRole {
-  font-size: 26px;
+.matches {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.matches li {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 8px 12px;
+  color: #e2e8f0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  --accent: #9caaff;
+}
+
+.matches li:first-child {
+  --accent: #5eead4;
+  color: white;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #facc15;
+}
+
+.rank {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  border-radius: 9px;
+  color: var(--accent);
+  background: #ffffff10;
+  font-size: 14px;
+}
+
+.matches strong {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.track {
+  grid-column: 2 / -1;
+  background: #ffffff18;
+  border-radius: 6px;
+  height: 7px;
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
 }

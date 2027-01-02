@@ -31,6 +31,7 @@ export interface ExtractResponse {
 }
 
 export interface RecommendSkillsResponse {
+  prediction?: PredictCareerResponse;
   resume?: { role?: string; name: string; skills: string[]; text: string };
   success: boolean;
   recommended_skills?: string[];
@@ -40,6 +41,8 @@ export interface RecommendSkillsResponse {
 export interface PredictCareerResponse {
   success: boolean;
   predicted_role: string;
+  method?: 'random_forest' | 'catalog';
+  top_roles?: {role: string; confidence: number | null}[];
 }
 
 export interface MissingSkillItem {
@@ -58,6 +61,7 @@ export interface GapAnalysisResult {
 }
 
 export interface ForecastResult {
+  role_encoded?: boolean;
   target_role: string;
   career_readiness_score: number;
   skill_coverage_percent: number;

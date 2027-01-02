@@ -12,18 +12,19 @@ app = Flask(__name__)
 CORS(app, resources={r"/*": {"origins": "*"}})
 
 from pathlib import Path
-import re
+from inference import key, classify, similarities, forecast, encoder
 import http.client
 from urllib.parse import urlsplit
 
 @app.before_request
 def require_account():
-    if request.method == 'OPTIONS' or request.path == '/':
+    if request.method == 'OPTIONS' or request.path in ('/', '/health'):
         return None
     header = request.headers.get('Authorization', '')
     if not header.startswith('Bearer ') or len(header) > 4096:
         return jsonify(message='Please sign in.'), 401
-    auth = urlsplit(os.environ.get('EDUOS_AUTH_ORIGIN', 'http://127.0.0.1:5010'))
+    default_origin = 'https://backend-eduos.onrender.com' if os.getenv('RENDER') else 'http://127.0.0.1:5010'
+    auth = urlsplit(os.environ.get('EDUOS_AUTH_ORIGIN', default_origin))
     if auth.scheme != 'https' and auth.hostname != '127.0.0.1':
         return jsonify(message='Invalid account service configuration.'), 503
     client = http.client.HTTPSConnection if auth.scheme == 'https' else http.client.HTTPConnection
@@ -44,17 +45,11 @@ def require_account():
 with Path(__file__).with_name('career_skills.json').open() as catalog:
     career_data = json.load(catalog)
 
-def key(name):
-    value = re.sub(r'[.\s-]+', '', name.lower())
-    return {'expressjs':'express','reactjs':'react','restapis':'restapi',
-            'restfulapis':'restapi','restfulapi':'restapi','naturallanguageprocessing':'nlp',
-            'html5':'html','css3':'css','js':'javascript','ml':'machinelearning',
-            'sklearn':'scikitlearn','golang':'go'}.get(value, value)
-
 # Each catalog row represents one role. Fit on skill labels, preserving C++ and C#.
 def tokenize(skills):
     return [key(s) for s in skills]
 
+vocabulary = {key(s): s for info in career_data.values() for s in info["required_skills"]}
 roles = list(career_data)
 vectorizer = TfidfVectorizer(analyzer=tokenize, binary=True)
 profiles = vectorizer.fit_transform([career_data[r]['required_skills'] for r in roles])
@@ -78,6 +73,13 @@ students = [
 # 4. Routes
 # ------------------------------
 
+@app.get('/health')
+def health():
+    from inference import forest, index
+    return jsonify(status='ok', roles=len(forest.classes_), vectors=index.ntotal,
+                   revision=os.getenv('RENDER_GIT_COMMIT', 'local')[:12])
+
+
 @app.route("/")
 def home():
     return "EDUOS ML API is running 🚀"
@@ -90,22 +92,33 @@ def recommend_skills():
     known = set(tokenize(skills))
     role = data.get('target_role')
     ranked = [role] if role in career_data else nearest(skills)[:2]
-    suggestions = []
-    for role in ranked:
-        info = career_data[role]
-        for skill, _ in sorted(zip(info['required_skills'], info['importance']), key=lambda item: -item[1]):
-            if key(skill) not in known:
-                suggestions.append(skill)
-                known.add(key(skill))
-    return jsonify(success=True, input_skills=skills, recommended_skills=suggestions[:8])
+    similarity = similarities(known)
+    candidates = {}
+    for name in ranked:
+        info = career_data[name]
+        for skill, weight in zip(info['required_skills'], info['importance']):
+            k = key(skill)
+            if k not in known:
+                candidates.setdefault(k, (skill, weight))
+    if not ranked:
+        candidates = {k: (label, 0) for k, label in vocabulary.items() if k in similarity and k not in known}
+    ordered = sorted(candidates, key=lambda k: (similarity.get(k, -1), candidates[k][1]), reverse=True)
+    return jsonify(success=True, input_skills=skills,
+                   method='faiss' if similarity.keys() & candidates.keys() else 'catalog',
+                   recommended_skills=[candidates[k][0] for k in ordered[:8]])
 
 @app.post('/predict-career')
 def predict_career():
     skills = request.get_json().get('skills', [])
     if not skills:
         return jsonify(success=False, message='Provide skills'), 400
-    ranked = nearest(skills)
-    return jsonify(success=True, predicted_role=ranked[0] if ranked else '')
+    matches = classify(set(tokenize(skills)), career_data)
+    method = 'random_forest'
+    if not matches:
+        matches = [dict(role=r, confidence=None) for r in nearest(skills)[:3]]
+        method = 'catalog'
+    return jsonify(success=True, predicted_role=matches[0]['role'] if matches else '',
+                   top_roles=matches, method=method)
 
 def compute_score(student):
     return 0.7 * (student["quizScore"] / 100) + 0.3 * (1 - student["responseTime"] / 300)
@@ -151,7 +164,7 @@ def skill_gap_analysis():
 
         matched_skills = [s for s in required_skills if key(s) in user_skills]
         missing_skills = [s for s in required_skills if key(s) not in user_skills]
-        readiness = round((len(matched_skills) / len(required_skills)) * 100, 2)
+        readiness = round(sum(w for skill, w in zip(required_skills, importance) if key(skill) in user_skills) / sum(importance) * 100, 2)
 
         missing_details = []
         for i, skill in enumerate(required_skills):
@@ -165,7 +178,7 @@ def skill_gap_analysis():
             "missing_skills_count": len(missing_skills),
             "readiness_percentage": readiness,
             "matched_skills": matched_skills,
-            "missing_skills": missing_details
+            "missing_skills": sorted(missing_details, key=lambda item: -item["importance"])
         }), 200
 
     except Exception as e:
@@ -177,10 +190,14 @@ def forecast_growth():
     data = request.json
     skills = data.get("skills", [])
     target_role = data.get("target_role", "")
-    exp = float(data.get("experience_years", 0))
-    projects = int(data.get("projects_done", 0))
-    certs = int(data.get("certifications", 0))
-    learning_rate = len(skills) / (exp + 1)
+    try:
+        exp = float(data.get("experience_years", 0))
+        projects = int(data.get("projects_done", 0))
+        certs = int(data.get("certifications", 0))
+        if not np.isfinite(exp) or min(exp, projects, certs) < 0:
+            raise ValueError
+    except (TypeError, ValueError, OverflowError):
+        return jsonify(error="Invalid profile counts"), 400
 
     skills = set(tokenize(skills))
     role_skills = career_data.get(target_role, {}).get("required_skills", [])
@@ -193,23 +210,18 @@ def forecast_growth():
     missing_skills = [s for s in role_skills if key(s) not in skills]
     skill_coverage = len(matching_skills) / total_skills
 
-    readiness = (
-        (skill_coverage * 70)
-        + (min(exp, 5) * 5)
-        + (min(projects, 10) * 1.5)
-        + (certs * 2)
-        + min(learning_rate, 10)
-    )
-    readiness = max(0, min(100, readiness))
-    months_to_job_ready = max(1, 12 * (1 - (readiness / 100)))
+    readiness, months_to_job_ready = forecast(
+        target_role, len(skills), projects, certs, exp, skill_coverage)
 
     forecast_curve = [
         min(100, round(readiness + i * (100 - readiness) / max(1, months_to_job_ready), 2))
-        for i in range(int(months_to_job_ready) + 1)
+        for i in range(int(np.ceil(months_to_job_ready)) + 1)
     ]
 
     return jsonify({
         "target_role": target_role,
+        "method": "linear_regression",
+        "role_encoded": target_role in encoder.classes_,
         "career_readiness_score": round(readiness, 2),
         "job_ready_in_months": round(months_to_job_ready, 2),
         "skill_coverage_percent": round(skill_coverage * 100, 2),

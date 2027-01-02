@@ -122,7 +122,7 @@ export default function Dashboard() {
       setPredictedRole(prediction.status === 'fulfilled' ? prediction.value.predicted_role : '');
       const suggestions = rec.status === 'fulfilled' ? rec.value.recommended_skills || [] : [];
       const known = new Set(roleSkills(skills).map(s => s.toLowerCase()));
-      setRecommendedSkillsData({ success:true, resume: {name, text, skills, role},
+      setRecommendedSkillsData({ success:true, prediction: prediction.status === 'fulfilled' ? prediction.value : undefined, resume: {name, text, skills, role},
         recommended_skills: roleSkills(suggestions).filter(s => !known.has(s.toLowerCase())) });
       navigate('/recommend-result');
     } catch (err) {
@@ -155,21 +155,21 @@ export default function Dashboard() {
     const text = textExtracted.toLowerCase();
 
     // Estimate EXPERIENCE
-    const expRegex = /(\d+)\s*(\+)?\s*(year|years|yr|yrs)/g;
+    const expRegex = /(\d+(?:\.\d+)?)\s*(\+)?\s*(year|years|yr|yrs)/g;
     const expMatches = [...text.matchAll(expRegex)];
     const experienceYears =
-      expMatches.length > 0 ? Math.max(...expMatches.map((m) => parseInt(m[1], 10))) : 1;
+      expMatches.length > 0 ? Math.max(...expMatches.map((m) => Number(m[1]))) : 0;
 
     // Estimate PROJECT COUNT
     const projectCount =
-      (text.match(/project/g) || []).length +
+      (text.match(/\bproject\b/g) || []).length +
       (text.match(/developed/g) || []).length +
       (text.match(/built/g) || []).length;
-    const projectsDone = Math.max(1, Math.min(projectCount, 10));
+    const projectsDone = Math.min(projectCount, 10);
 
     // Estimate CERTIFICATIONS
     const certCount =
-      (text.match(/certification/g) || []).length +
+      (text.match(/\bcertification\b/g) || []).length +
       (text.match(/certified/g) || []).length +
       (text.match(/course/g) || []).length +
       (text.match(/training/g) || []).length;

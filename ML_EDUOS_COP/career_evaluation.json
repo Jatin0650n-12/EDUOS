@@ -1,0 +1,351 @@
+{
+  "summary": {
+    "source": "synthetic catalog profiles",
+    "sklearn": "1.6.1",
+    "train": 4320,
+    "test": 1080,
+    "roles": 54,
+    "top1": 0.6435185185185185,
+    "top3": 0.937037037037037,
+    "macro_f1": 0.6325261603998706
+  },
+  "report": {
+    "AI Engineer": {
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1-score": 0.5714285714285714,
+      "support": 20.0
+    },
+    "AI Product Manager": {
+      "precision": 0.7222222222222222,
+      "recall": 0.65,
+      "f1-score": 0.6842105263157895,
+      "support": 20.0
+    },
+    "AI Researcher": {
+      "precision": 0.8095238095238095,
+      "recall": 0.85,
+      "f1-score": 0.8292682926829268,
+      "support": 20.0
+    },
+    "AR/VR Developer": {
+      "precision": 0.3076923076923077,
+      "recall": 0.2,
+      "f1-score": 0.24242424242424243,
+      "support": 20.0
+    },
+    "Android Developer": {
+      "precision": 0.5357142857142857,
+      "recall": 0.75,
+      "f1-score": 0.625,
+      "support": 20.0
+    },
+    "Automation Engineer": {
+      "precision": 0.4782608695652174,
+      "recall": 0.55,
+      "f1-score": 0.5116279069767442,
+      "support": 20.0
+    },
+    "Backend Developer": {
+      "precision": 0.7,
+      "recall": 0.7,
+      "f1-score": 0.7,
+      "support": 20.0
+    },
+    "Big Data Engineer": {
+      "precision": 0.5625,
+      "recall": 0.45,
+      "f1-score": 0.5,
+      "support": 20.0
+    },
+    "Blockchain Developer": {
+      "precision": 0.7916666666666666,
+      "recall": 0.95,
+      "f1-score": 0.8636363636363636,
+      "support": 20.0
+    },
+    "Business Analyst": {
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1-score": 0.6666666666666666,
+      "support": 20.0
+    },
+    "Cloud Architect": {
+      "precision": 0.8461538461538461,
+      "recall": 0.55,
+      "f1-score": 0.6666666666666666,
+      "support": 20.0
+    },
+    "Cloud DevOps Engineer": {
+      "precision": 0.1,
+      "recall": 0.05,
+      "f1-score": 0.06666666666666667,
+      "support": 20.0
+    },
+    "Cloud Engineer": {
+      "precision": 0.6470588235294118,
+      "recall": 0.55,
+      "f1-score": 0.5945945945945946,
+      "support": 20.0
+    },
+    "Computer Vision Engineer": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6,
+      "f1-score": 0.631578947368421,
+      "support": 20.0
+    },
+    "Content Writer": {
+      "precision": 0.4444444444444444,
+      "recall": 0.6,
+      "f1-score": 0.5106382978723404,
+      "support": 20.0
+    },
+    "Cybersecurity Analyst": {
+      "precision": 0.64,
+      "recall": 0.8,
+      "f1-score": 0.7111111111111111,
+      "support": 20.0
+    },
+    "Data Analyst": {
+      "precision": 0.7222222222222222,
+      "recall": 0.65,
+      "f1-score": 0.6842105263157895,
+      "support": 20.0
+    },
+    "Data Engineer": {
+      "precision": 0.4444444444444444,
+      "recall": 0.4,
+      "f1-score": 0.42105263157894735,
+      "support": 20.0
+    },
+    "Data Scientist": {
+      "precision": 0.9523809523809523,
+      "recall": 1.0,
+      "f1-score": 0.975609756097561,
+      "support": 20.0
+    },
+    "Database Administrator": {
+      "precision": 0.7,
+      "recall": 0.7,
+      "f1-score": 0.7,
+      "support": 20.0
+    },
+    "DevOps Engineer": {
+      "precision": 0.6428571428571429,
+      "recall": 0.45,
+      "f1-score": 0.5294117647058824,
+      "support": 20.0
+    },
+    "Digital Marketer": {
+      "precision": 0.30434782608695654,
+      "recall": 0.35,
+      "f1-score": 0.32558139534883723,
+      "support": 20.0
+    },
+    "Embedded Systems Engineer": {
+      "precision": 0.8333333333333334,
+      "recall": 0.75,
+      "f1-score": 0.7894736842105263,
+      "support": 20.0
+    },
+    "Financial Analyst": {
+      "precision": 0.36363636363636365,
+      "recall": 0.2,
+      "f1-score": 0.25806451612903225,
+      "support": 20.0
+    },
+    "Frontend Developer": {
+      "precision": 0.6521739130434783,
+      "recall": 0.75,
+      "f1-score": 0.6976744186046512,
+      "support": 20.0
+    },
+    "Full Stack Developer": {
+      "precision": 0.35714285714285715,
+      "recall": 0.25,
+      "f1-score": 0.29411764705882354,
+      "support": 20.0
+    },
+    "Full Stack Engineer": {
+      "precision": 0.46153846153846156,
+      "recall": 0.3,
+      "f1-score": 0.36363636363636365,
+      "support": 20.0
+    },
+    "Game AI Developer": {
+      "precision": 0.56,
+      "recall": 0.7,
+      "f1-score": 0.6222222222222222,
+      "support": 20.0
+    },
+    "Game Designer": {
+      "precision": 0.7368421052631579,
+      "recall": 0.7,
+      "f1-score": 0.717948717948718,
+      "support": 20.0
+    },
+    "Game Developer": {
+      "precision": 0.8333333333333334,
+      "recall": 0.75,
+      "f1-score": 0.7894736842105263,
+      "support": 20.0
+    },
+    "Graphic Designer": {
+      "precision": 0.5882352941176471,
+      "recall": 0.5,
+      "f1-score": 0.5405405405405406,
+      "support": 20.0
+    },
+    "HR Analyst": {
+      "precision": 0.7368421052631579,
+      "recall": 0.7,
+      "f1-score": 0.717948717948718,
+      "support": 20.0
+    },
+    "IoT Developer": {
+      "precision": 0.5217391304347826,
+      "recall": 0.6,
+      "f1-score": 0.5581395348837209,
+      "support": 20.0
+    },
+    "IoT Engineer": {
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1-score": 0.6666666666666666,
+      "support": 20.0
+    },
+    "ML Ops Engineer": {
+      "precision": 0.42857142857142855,
+      "recall": 0.45,
+      "f1-score": 0.43902439024390244,
+      "support": 20.0
+    },
+    "Machine Learning Engineer": {
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1-score": 0.7777777777777778,
+      "support": 20.0
+    },
+    "Mobile App Developer": {
+      "precision": 0.85,
+      "recall": 0.85,
+      "f1-score": 0.85,
+      "support": 20.0
+    },
+    "NLP Engineer": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1-score": 0.9090909090909091,
+      "support": 20.0
+    },
+    "Network Engineer": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 20.0
+    },
+    "Operations Manager": {
+      "precision": 0.6060606060606061,
+      "recall": 1.0,
+      "f1-score": 0.7547169811320755,
+      "support": 20.0
+    },
+    "Product Manager": {
+      "precision": 0.76,
+      "recall": 0.95,
+      "f1-score": 0.8444444444444444,
+      "support": 20.0
+    },
+    "Research Scientist": {
+      "precision": 0.8181818181818182,
+      "recall": 0.9,
+      "f1-score": 0.8571428571428571,
+      "support": 20.0
+    },
+    "Robotics Engineer": {
+      "precision": 0.7407407407407407,
+      "recall": 1.0,
+      "f1-score": 0.851063829787234,
+      "support": 20.0
+    },
+    "SEO Specialist": {
+      "precision": 0.36363636363636365,
+      "recall": 0.2,
+      "f1-score": 0.25806451612903225,
+      "support": 20.0
+    },
+    "Sales Executive": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 20.0
+    },
+    "Site Reliability Engineer": {
+      "precision": 0.5652173913043478,
+      "recall": 0.65,
+      "f1-score": 0.6046511627906976,
+      "support": 20.0
+    },
+    "Software Architect": {
+      "precision": 0.46153846153846156,
+      "recall": 0.6,
+      "f1-score": 0.5217391304347826,
+      "support": 20.0
+    },
+    "Software Tester": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 20.0
+    },
+    "System Administrator": {
+      "precision": 0.7,
+      "recall": 0.7,
+      "f1-score": 0.7,
+      "support": 20.0
+    },
+    "Systems Analyst": {
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1-score": 0.7777777777777778,
+      "support": 20.0
+    },
+    "Technical Writer": {
+      "precision": 0.7368421052631579,
+      "recall": 0.7,
+      "f1-score": 0.717948717948718,
+      "support": 20.0
+    },
+    "UI/UX Designer": {
+      "precision": 0.46153846153846156,
+      "recall": 0.6,
+      "f1-score": 0.5217391304347826,
+      "support": 20.0
+    },
+    "Video Editor": {
+      "precision": 0.5714285714285714,
+      "recall": 1.0,
+      "f1-score": 0.7272727272727273,
+      "support": 20.0
+    },
+    "Web Designer": {
+      "precision": 0.6363636363636364,
+      "recall": 0.7,
+      "f1-score": 0.6666666666666666,
+      "support": 20.0
+    },
+    "accuracy": 0.6435185185185185,
+    "macro avg": {
+      "precision": 0.6382054261463843,
+      "recall": 0.6435185185185186,
+      "f1-score": 0.6325261603998706,
+      "support": 1080.0
+    },
+    "weighted avg": {
+      "precision": 0.6382054261463845,
+      "recall": 0.6435185185185185,
+      "f1-score": 0.6325261603998706,
+      "support": 1080.0
+    }
+  }
+}

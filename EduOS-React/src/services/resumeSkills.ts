@@ -50,6 +50,7 @@ const allSkills = [
 ];
 
 const aliases: Record<string, string[]> = {
+  TensorFlow: ['TF'],
   React: ['React.js','ReactJS'], 'Node.js': ['NodeJS'], 'Express.js': ['ExpressJS','Express JS','Express'],
   'Next.js': ['NextJS'], 'Vue.js': ['VueJS'], JavaScript: ['JS'], TypeScript: ['TS'],
   HTML: ['HTML5'], CSS: ['CSS3'], 'REST API': ['REST APIs','RESTful APIs','RESTful API'],

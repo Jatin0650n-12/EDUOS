@@ -106,12 +106,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Train the career prediction model:
+The API loads career_pipeline.joblib (TF-IDF and Random Forest), the MiniLM FAISS index and labels, and the forecast model and encoder. The bundled models use scikit-learn 1.6.1. Run `python create_dataset.py` followed by `python train_model.py` to reproduce the classifier locally. The original 39-row skills_career_dataset.csv remains available for comparison.
 
-```bash
-python create_dataset.py
-python train_model.py
-```
+The classifier covers 54 roles. Each role has 80 synthetic training profiles and 20 synthetic test profiles in career_profiles.csv. Profiles combine subsets of catalog skills with one to three extra skills. Each role's core combinations are kept in one split and complete profiles are deduplicated globally. See career_evaluation.json for per-role metrics. Both splits derive from the same catalog, so scores measure synthetic role matching only. The percentages shown in the app are model estimates. Catalog matching handles inputs without a supported prediction. FAISS uses stored vectors for recognized skills and ranks missing role skills by similarity, with importance as a fallback. The forecast uses synthetic training data and the mean role code for unrecognized roles. Months are a coverage-capped heuristic.
 
 Start the ML service:
 
